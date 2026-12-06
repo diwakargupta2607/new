@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anarish IoT — Amber Group AC R&amp;D Monitoring Dashboard</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f7fa;font-family:'Segoe UI',sans-serif;padding:24px;">
+      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:28px 32px;max-width:520px;box-shadow:0 8px 24px rgba(15,23,42,0.08);text-align:center;">
+        <div style="width:48px;height:48px;margin:0 auto 12px;border-radius:12px;background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;">AI</div>
+        <h2 style="color:#0b1f3b;margin:0 0 6px;">Anarish IoT — Amber Group AC R&amp;D</h2>
+        <p id="boot-msg" style="color:#475569;font-size:13.5px;margin:0;">Loading dashboard modules...</p>
+      </div>
+    </div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+
+  <script>
+    (function () {
+      var msgEl = document.getElementById("boot-msg");
+      if (window.location.protocol === "file:") {
+        var box = document.getElementById("app").firstElementChild.firstElementChild;
+        box.style.textAlign = "left";
+        box.innerHTML =
+          '<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">' +
+            '<div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;">AI</div>' +
+            '<div><div style="font-size:17px;font-weight:800;color:#0b1f3b;">Anarish IoT — Amber Group Dashboard</div>' +
+            '<div style="font-size:11.5px;color:#0891b2;font-weight:700;">LOCAL SERVER REQUIRED (OPENED AS FILE://)</div></div>' +
+          '</div>' +
+          '<p style="color:#334155;font-size:13.5px;line-height:1.55;margin-bottom:14px;">' +
+            'You opened <code>frontend/index.html</code> directly as a local file. Modern browsers block JavaScript modules and REST APIs over <code>file://</code> URLs.' +
+          '</p>' +
+          '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:14px;margin-bottom:16px;font-size:13px;color:#1e293b;">' +
+            '<strong>How to open the live dashboard:</strong>' +
+            '<ol style="margin:8px 0 0 18px;line-height:1.7;">' +
+              '<li>Make sure the Python server is running (double-click <code>run_dashboard.bat</code> in the project folder).</li>' +
+              '<li>Click the button below or visit <code>http://127.0.0.1:8080</code>.</li>' +
+            '</ol>' +
+          '</div>' +
+          '<a href="http://127.0.0.1:8080" style="display:block;text-align:center;background:#0b1f3b;color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:8px;font-size:13.5px;">Open Live Dashboard (http://127.0.0.1:8080) →</a>';
+        return;
+      }
+
+      window.addEventListener("error", function (ev) {
+        if (msgEl) {
+          msgEl.style.color = "#dc2626";
+          msgEl.textContent = "Startup error: " + (ev.message || "Failed to execute script");
+        }
+      });
+      setTimeout(function () {
+        if (!window.__ANARISH_APP_BOOTED && msgEl) {
+          msgEl.style.color = "#dc2626";
+          msgEl.innerHTML = "Dashboard script did not initialize. Check browser DevTools console (F12) and ensure the server is running at <code>http://127.0.0.1:8080</code>.";
+        }
+      }, 3500);
+    })();
+  </script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
